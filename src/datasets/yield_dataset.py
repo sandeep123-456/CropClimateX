@@ -89,7 +89,7 @@ class YieldDataset(Dataset):
 
     def __getitem__(self, idx: int) -> Tuple[Any, Any]:
         geoid = self.labels.iloc[idx]['geoid']
-        y = np.array(self.labels.iloc[idx]['yield'])
+        y = np.array(self.labels.iloc[idx]['yield'],dtype=np.float32)
         year = self.labels.iloc[idx]['year']
                 
         # prep temporal selection
@@ -172,12 +172,12 @@ class YieldDataset(Dataset):
                         len_split = int(ds.sizes['x']/self.spatial_splitting)
                         steps = np.arange(0, ds.sizes['x'], len_split)
                         if x is None:
-                            x = np.empty([int(nr_pts*self.spatial_splitting**2), nr_bands, len(ds.time), len_split, len_split])
+                            x = np.empty([int(nr_pts*self.spatial_splitting**2), nr_bands, len(ds.time), len_split, len_split], dtype=np.float32)
                         for xs, ys in itertools.product(steps, steps):
                             x[int(i),band_nr:band_nr+len(self.bands[m]),...] = ds.isel(x=slice(xs, xs+len_split), y=slice(ys, ys+len_split)).to_array().values
                     else:
                         if x is None: # shape : [p, c, t, h, w]
-                            x = np.empty([nr_pts, nr_bands, len(ds.time), ds.sizes['x'], ds.sizes['y']])
+                            x = np.empty([nr_pts, nr_bands, len(ds.time), ds.sizes['x'], ds.sizes['y']],dtype=np.float32)
                         x[int(i),band_nr:band_nr+len(self.bands[m]),...] = ds.to_array()
                     if i not in master:
                         master[i] = ds

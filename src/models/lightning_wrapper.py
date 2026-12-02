@@ -5,6 +5,7 @@ import torchmetrics
 from lightning import LightningModule
 import abc
 import einops
+import setuptools
 import wandb
 from src.utils import RankedLogger
 
