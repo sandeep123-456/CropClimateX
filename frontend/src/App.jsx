@@ -29,7 +29,7 @@ import {
 } from 'lucide-react'
 
 import Overview from './pages/Overview'
-import YieldPrediction from './pages/YieldPrediction'
+import YieldPrediction from './pages/YieldPrediction'\nimport CropStress from './pages/CropStress'
 import SatelliteAnalytics from './pages/SatelliteAnalytics'
 import ClimateInsights from './pages/ClimateInsights'
 import GeospatialData from './pages/GeospatialData'
@@ -38,7 +38,7 @@ import ModelPerformance from './pages/ModelPerformance'
 
 const navigation = [
   { label: 'Overview', path: '/', icon: LayoutDashboard, keywords: 'dashboard home summary' },
-  { label: 'Yield Prediction', path: '/prediction', icon: Sprout, keywords: 'predict crop harvest yield' },
+  { label: 'Yield Prediction', path: '/prediction', icon: Sprout, keywords: 'predict crop harvest yield' },\n  { label: 'Crop Stress Detection', path: '/stress', icon: AlertTriangle, keywords: 'crop stress healthy moderate high risk ndvi drought heat' },
   { label: 'Satellite Analytics', path: '/satellite', icon: Satellite, keywords: 'modis ndvi satellite vegetation' },
   { label: 'Climate Insights', path: '/climate', icon: CloudSun, keywords: 'daymet weather temperature rainfall' },
   { label: 'Geospatial Data', path: '/geospatial', icon: MapPin, keywords: 'county geoid location map' },
@@ -373,7 +373,7 @@ function AppLayout() {
         <main className="mx-auto max-w-[1600px] p-4 sm:p-6 lg:p-8">
           <Routes>
             <Route path="/" element={<Overview />} />
-            <Route path="/prediction" element={<YieldPrediction />} />
+            <Route path="/prediction" element={<YieldPrediction />} />\n            <Route path="/stress" element={<CropStress />} />
             <Route path="/satellite" element={<SatelliteAnalytics />} />
             <Route path="/climate" element={<ClimateInsights />} />
             <Route path="/geospatial" element={<GeospatialData />} />
