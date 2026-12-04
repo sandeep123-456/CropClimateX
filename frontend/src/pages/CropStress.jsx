@@ -250,6 +250,9 @@ export default function CropStress() {
                 </select>
               </label>
             </div>
+            <p className="mt-3 text-[11px] text-slate-500">
+              Showing {availableCounties.length} {availableCounties.length === 1 ? 'county' : 'counties'} with records for {crop} in {year}. Counties without a matching dataset record are not listed.
+            </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button onClick={analyze} disabled={loading || !county || !year || !crop} className="inline-flex items-center gap-2 rounded-xl bg-lime-400 px-5 py-3 text-sm font-bold text-[#102017] transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-50">
                 {loading ? <RefreshCw size={16} className="animate-spin" /> : <Activity size={16} />}
