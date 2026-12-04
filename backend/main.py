@@ -1,25 +1,40 @@
+
+import os
+import json
+from pathlib import Path
+
+import joblib
+import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from pathlib import Path
-import pandas as pd
-import joblib
-import json
 
 app = FastAPI(title="CropClimateX API")
 
+ROOT = Path(__file__).resolve().parent.parent
+
+DATA_PATH = ROOT / "data/processed/multimodal_yield_features.csv"
+MODEL_PATH = ROOT / "outputs/crop_yield_model.joblib"
+METADATA_PATH = ROOT / "outputs/model_metadata.json"
+
+frontend_urls = os.getenv(
+    "FRONTEND_URL",
+    "http://localhost:5173"
+)
+
+allowed_origins = [
+    url.strip()
+    for url in frontend_urls.split(",")
+    if url.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-ROOT = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT / "data/processed/multimodal_yield_features.csv"
-MODEL_PATH = ROOT / "outputs/crop_yield_model.joblib"
-METADATA_PATH = ROOT / "outputs/model_metadata.json"
 
 model = joblib.load(MODEL_PATH)
 df = pd.read_csv(DATA_PATH, dtype={"geoid": str})
@@ -48,15 +63,22 @@ def get_options():
     }
 
 
-
-
 @app.get("/api/evaluation")
 def get_evaluation():
     path = ROOT / "outputs" / "model_test_predictions.csv"
+
     if not path.exists():
-        raise HTTPException(status_code=404, detail="Evaluation data not found")
-    rows = pd.read_csv(path).rename(columns={"yield": "actual_yield"})
+        raise HTTPException(
+            status_code=404,
+            detail="Evaluation data not found"
+        )
+
+    rows = pd.read_csv(path).rename(
+        columns={"yield": "actual_yield"}
+    )
+
     return rows.to_dict(orient="records")
+
 
 @app.post("/api/predict")
 def predict(request: PredictionRequest):
