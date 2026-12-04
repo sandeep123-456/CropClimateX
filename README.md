@@ -1,3 +1,9 @@
+# CropClimateX 🌱
+
+**Live Demo:** https://crop-climate-x.vercel.app/
+
+**Backend API:** https://cropclimatex-api.onrender.com
+
 # CropClimateX
 ## Multimodal AI for Crop Yield Prediction and Environmental Analysis
 
